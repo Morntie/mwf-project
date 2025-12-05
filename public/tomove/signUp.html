@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register Users</title>
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Register Users</h1>
+    <img class="header-img" src="images/user.jpg" alt="Team">
+  </header>
+
+  <main>
+    <form id="userForm" action="/register" method="post">
+      <label for="userName">Full Name</label>
+      <input id="userName" type="text" name="fullName" placeholder="Enter full name">
+      
+      <label for="userEmail">Email:</label>
+      <input id="userEmail" type="email" name="email" placeholder="Enter email">
+      
+      <label for="userPassword">Password:</label>
+      <input id="userPassword" type="password" name="password" placeholder="Enter password">
+      
+      <label for="userRole">Role:</label>
+      <select id="userRole" name="role">
+        <option value="">Select Role</option>
+        <option value="Manager">Manager</option>
+        <option value="Sales Agent">Sales Agent</option>
+      </select>
+      
+      <button type="submit">Register User</button>
+    </form>
+  </main>
+
+  <section id="userList" class="card-container">
+    <!-- User List will be populated here -->
+  </section>
+</body>
+</html>

@@ -1,0 +1,92 @@
+.user-info {
+  text-align: right;
+  margin-top: 5px;
+}
+
+.page-header {
+  margin-top: 100px;
+  text-align: center;
+}
+
+#add-user-form {
+  width: 60%;
+  margin: 40px auto;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+#add-user-form fieldset {
+  border: none;
+  margin-bottom: 20px;
+}
+
+#add-user-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+#add-user-form input,
+#add-user-form select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+#add-user-form .form-actions {
+  text-align: center;
+}
+
+.form-actions {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  padding: 20px 40px;
+
+}
+
+#add-user-form .form-actions button {
+  padding: 10px 20px;
+  margin: 0 10px;
+  border: none;
+  background-color: #815731;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#add-user-for .form-actions button:hover {
+  background-color: #4A5D23;
+}
+
+/* .error-messages {
+  color: red;
+  font-weight: bold;
+  text-align: center;
+} */
+
+/* ========== FOOTER ========== */
+footer {
+  background-color: #522C05;
+  color: white;
+  text-align: center;
+  padding: 10px;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+@media (max-width: 768px) {
+  #add-user-form {
+    width: 90%;
+  }
+}

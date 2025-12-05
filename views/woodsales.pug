@@ -1,0 +1,66 @@
+doctype html
+html
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport' content='width=device-width, initial-scale=1.0')
+    title Add Order
+    link(rel='stylesheet' href='css/sales.css')
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  body#recordPage
+    //- if successMessage
+    //-   .alert.alert-success= successMessage
+    //- if errorMessage
+    //-   .alert.alert-danger= errorMessage
+    //- if (typeof messages !== 'undefined' && messages)
+    //-   if (messages.error)
+    //-     each msg in messages.error
+    //-       .alert.alert-danger= msg
+    //-   if (messages.success)
+    //-     each msg in messages.success
+    //-       .alert.alert-success= msg
+    
+    .containerMain
+      h1#formheader Record Wood Sale
+      .formContainer
+        if woodItems.length
+          form#orderForm(action='/recordWoodSale', method='post')
+            .form-group
+              label(for='customerName') Customer Name
+              input#customerName(type='text', name='customerName', placeholder='Enter customer name')
+            .form-group
+              label(for='productName') Product Name
+              select#itemName(type='text', name='productName', placeholder='Enter product name')
+                option(value="") Select a product
+                - var  groupedWoods = {}
+                each wood in woodItems 
+                  - if (!groupedWoods[wood.woodName]) groupedWoods[wood.woodName] = 0 
+                  - groupedWoods[wood.woodName] += wood.quantity
+                each qty, name in groupedWoods 
+                  if qty > 0
+                    option(value= name)= name + "(Available: " + qty + "units)"
+            .form-group
+              label(for='paymentType') Payment Type
+              select#category(name='paymentType')
+                option(value='') Select payment type 
+                option(value='Cheque') Cheque
+                option(value='Cash') Cash
+                option(value='bank overfraft') Bank overfraft
+            .form-group
+              label(for='quantity') Quantity
+              input#itemType(type='number', name='quantity', min='1' placeholder='Enter quantity')   
+
+            .form-group
+              label(for='datesold') Date Sold
+              input#price(type='date', name='dateSold', placeholder='Enter date', required='')
+
+            .form-group
+              label(for='saleprice') Sale Price
+              input#price(type='number', name='salePrice', min='0', placeholder='Enter price',)
+            
+            .form-group.transportrequired
+              label(for="transportProvided") Is transport required?
+              input#checkmarckBtn(type="checkbox" name="transportProvided")
+            #formActions
+              button.btn.btn-primary#Add(type='submit') Add Sale
+              a(href="/sales")
+                button.btn.btn-secondary(type='button') Cancel

@@ -1,0 +1,55 @@
+doctype html
+html
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1.0')
+    title Add User | MWF Admin
+    link(rel='stylesheet', href='/css/sales.css')
+    //- The first two dots in a path (../) go up one directory level
+  body#recordPage
+    //- header
+    //-   nav
+    //-     .logo
+    //-       img(src='https://i.pinimg.com/1200x/50/3f/00/503f007ef9f3f4b3e143ada5a5152975.jpg', alt='MWF Logo', width='50', height='50')
+    //-       h1 Mayondo Wood & Furniture
+    //-     .nav-links
+    //-       a(href='/') Home
+    //-       a(href='/addUser') Add User
+    //-       a(href='/addFurniture') Add Furniture
+    //-       a(href='/contact') Contact
+
+    .containerMain
+      h2#formheader Add New User
+      .formContainer
+        form#userForm(action='/register', method='post')
+          .form-group
+            label(for='fullName') Full Name 
+            input#user(type='text', name='fullName', required, placeholder='e.g Martha Stella')
+
+            //- label(for='email') Email Address
+            //- input#email(type='email', name='email', required, placeholder='e.g example@gmail.com')
+          .form-group
+            label(for='phone') Phone Number
+            input#phone(type='tel', name='phone', placeholder='+256 900 600')
+          .form-group
+            label(for='role') Select Role
+            select#role(name='role', required)
+              option(value='SalesAgent') Sales Agent
+              option(value='Admin') Admin
+              option(value='Manager') Manager
+          .form-group
+            label(for='username') Username
+            input#username(type='text', name='userName', required, placeholder='Enter username')
+          .form-group
+            label(for='email') Email
+            input#email(type='text', name='email', required, placeholder='Enter email')
+          .form-group
+            label(for='password') Password
+            input#password(type='text',name= 'password', placeholder='Enter password')
+          #formActions
+            button.btn.btn-primary#Add(type='submit') Save User
+            a(href="/registeredUser")
+              button.btn.btn-secondary(type='button') Cancel
+
+      //- <div id="errorMessages" class="error-messages"></div>
+      //- script(src='/js/matt.js')

@@ -1,0 +1,361 @@
+/* --- Global Reset & Base Styles --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Ensures padding and borders are included in element's total width and height */
+}
+
+html, body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color:#fffbf5; /* Soft, warm off-white background */
+  line-height: 1.6; /* Improved readability for text blocks */
+  color: #333; /* Standard dark gray text color */
+}
+
+/* Ensure images don't overflow their containers and are accessible */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block; /* Helps with layout consistency, removes default inline spacing */
+}
+
+a {
+    text-decoration: none;
+    color: inherit; /* Links inherit color from their parent container */
+}
+
+/* --- Main Content Container (Responsiveness Fixes Applied) --- */
+.container {
+  max-width: 1200px;
+  /* Add top margin to main content to clear fixed navigation bar */
+  margin: 90px auto 20px auto; 
+  padding: 20px;
+  width: calc(100% - 240px); /* Accounts for sidebar width */
+  margin-left: 240px;
+  transition: margin-left 0.3s ease;
+}
+
+/* On screens below 768px, the sidebar disappears, so main content should fill the screen */
+@media (max-width: 768px) {
+  .container {
+    width: 100%;
+    margin-left: 0; /* Content takes full width when sidebar is hidden/collapsed */
+    padding: 10px;
+  }
+}
+
+/* --- Search & Filter Section --- */
+.filter{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;    
+  flex-wrap: wrap;
+}
+/* --- Search & Filter Section --- */
+.search-filter {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;    
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.search-filter h3{
+  font-weight: bold;
+  font-size: 20px;
+  color: #333; 
+}
+
+.search-bar {
+    padding: 10px;
+    width: 70%;
+    height: 40px;
+    max-width: 400px; 
+    font-size: 16px;
+    border-radius: 5px;
+    border: 2px solid #ccc;
+}
+
+.add-user-btn {
+  background-color:#A16A43;
+  color: #FFFFFF; /* Changed text color to pure white for better accessibility/contrast */
+  border: none;
+  padding: 10px 20px;
+  height: 40px;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 5px;
+  text-decoration: none;
+   display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.add-user-btn:hover {
+    background-color: #A16A43;
+}
+
+/* --- Navigation Styles --- */
+.nav {
+  display: flex;
+  justify-content: space-between; 
+  align-items: center;
+  background-color: #3A2E27; /*  #111d2d */
+  color: #fffbf5;
+  padding: 10px 40px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); 
+  /* Add fixed positioning to navigation bar */
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  height: 70px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 15px; 
+}
+
+.logo img,
+.profile img {
+  border-radius: 50%;
+  width: 50px; 
+  height: 50px;
+  object-fit: cover; 
+}
+
+.tangline h3, .tangline p {
+  margin: 0;
+  line-height: 1.2;
+}
+
+.tangline h3 {
+    font-weight: 700;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 1rem;
+  /* Added position: relative to the profile wrapper for the dropdown positioning */
+  position: relative; 
+}
+
+.profile p {
+    margin: 0; 
+    cursor: pointer; 
+}
+
+/* Dropdown Menu Styling */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  /* Adjust top position to appear correctly below profile image */
+  top: 60px; 
+  background-color: #fff;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+  z-index: 1;
+  border-radius: 5px;
+}
+.dropdown-menu.show { display: block; }
+.dropdown-item {
+  color: black;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+}
+.dropdown-item:hover { background-color: #f1f1f1; }
+
+/* --- Sidebar Styles --- */
+/* Ensure sidebar height accounts for the fixed nav bar */
+.sidebar {
+    position: fixed;
+    top: 70px; /* Adjust top to start below the navigation bar */
+    left: 0;
+    width: 220px;
+    height: calc(100vh - 70px); /* Use 100vh for full viewport height calculation */
+    background-color: #3A2E27;
+    padding: 20px 0;
+    z-index: 5;
+    color: #fffbf5;
+    overflow-y: auto;
+    /* Added transition for potential mobile slide-out behavior */
+    transition: transform 0.3s ease; 
+}
+
+/* Add media query to hide sidebar off-screen on mobile, while keeping main content visible */
+@media (max-width: 768px) {
+  .sidebar {
+    /* Hide the sidebar off-screen on mobile */
+    transform: translateX(-100%); 
+  }
+}
+
+.sidebar nav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sidebar nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    padding: 10px 20px;
+    display: block;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.sidebar nav ul li a:hover,.sidebar nav ul li a.active-link {
+    background-color: #A16A43;
+}
+
+.sidebar i {
+    margin-right: 10px;   
+}
+
+/* --- Main Content Area Headings --- */
+.container h1 {
+    margin-bottom: 5px;
+    color: #A16A43;
+    font-weight: bold;
+    font-size: 30px;
+}
+
+.container p {
+    margin-bottom: 20px;
+    color: #666;
+}
+
+/* --- Table & User Management Styles --- */
+
+table {
+  width: 100%;
+  border-collapse: collapse; 
+  background-color: #ffffff; 
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  overflow: hidden; 
+}
+
+th, td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #ddd; 
+}
+
+thead th {
+  /* Adjusted color slightly for better contrast with white text */
+  background-color:#A16A43; 
+  font-weight: 600;
+  color: white;
+  text-transform: uppercase; 
+  font-size: 14px;
+}
+
+tbody tr:hover {
+  background-color: #f1f1f1; 
+}
+
+/* Added specific width to profile image cells to keep table consistent */
+td:nth-child(1) img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+
+.user-role-badge {
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-block;
+}
+.role-admin { background-color: #e0f2fe; color: #0288d1; }
+.role-user { background-color: #e8f5e9; color: #4caf50; }
+.role-manager { background-color: #fff3e0; color: #ff9800; }
+
+.actions-cell {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.action-btn {
+    padding: 5px 8px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+.edit-btn { 
+  color: #0288d1; 
+}
+.delete-btn { 
+  color: #e53935; 
+}
+.action-btn:hover { 
+  background-color: #eee; 
+}
+
+/* --- Pagination Styles --- */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.page-number,
+.pagination a {
+  display: inline-block;
+  padding: 8px 12px;
+  background-color: #f1f1f1;
+  color: #333;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: background-color 0.3s;
+}
+
+.page-number.active {
+  /* Using a generic green here, consider using a shade from your palette for consistency */
+  background-color: #A16A43; 
+  color: white;
+  font-weight: bold;
+}
+
+.pagination a:hover {
+  background-color: #A16A43;
+  color: white;
+}
+
+/* --- Media Queries for Responsiveness --- */
+@media (max-width: 768px) {
+  .nav {
+    flex-direction: column; 
+    gap: 10px;
+    padding: 10px 20px;
+    align-items: flex-start;
+  }
+
+  .profile {
+    margin-top: 10px;
+  }
+  
+  /* Make table responsive by forcing it to scroll horizontally if content is too wide */
+  table, .table-container { 
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap; /* Prevent content from wrapping inside cells */
+  }
+}

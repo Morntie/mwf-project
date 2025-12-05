@@ -1,0 +1,23 @@
+doctype html
+html
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport' content='width=device-width, initial-scale=1.0')
+    title Mayondo Furniture and Wood
+    // The first two dots (..) go up from 'views/html' → 'views' → project root → access 'public'
+    link(rel='stylesheet', href='../../public/css/style.css')
+
+  body
+    .sidebar
+      nav.navbar
+        // Default navigation (visible to all)
+        ul.nav-links
+          li
+            a.active(href='/') Home
+          li
+            a(href='/Signup') Sign Up
+          li
+            a(href='/logout') Logout
+
+    // The rest of your layout content goes here
+    block content

@@ -1,0 +1,35 @@
+doctype html
+head
+  meta(charset='UTF-8')
+  meta(name="viewport" content="width=device-width, initial-scale=1.0")
+  title Mayondo Wood &amp; Furniture
+  link(rel='stylesheet', href='/css/signin.css')
+  // Note: Bootstrap CSS link was removed to rely solely on the custom CSS provided.
+body
+  .container.signpage
+    form#userForm(action='/login', method='post')
+      .Signin
+        img(src='https://i.pinimg.com/1200x/fe/fe/5a/fefe5a025aed45d86eec4a14684db53f.jpg' alt='MWF Logo' width='60' height='60')
+        h4 Sign in to your account
+        p Continue with Google
+        p.separator Or
+
+        label(for='email') Email or username:
+        input(type='text' placeholder='Enter email or username' name='email')
+
+        label(for='password') Password:
+        input(type='password' placeholder='Enter password' name='password')
+
+        // Using an anchor tag with the new class for semantic HMTL
+        a.forgot-password-link(href="#") Forgot Password
+        
+        button(type='submit') Login
+        
+        .singinfooter
+          label
+            input(type='checkbox' name='remember')
+            |  Remember me
+          // Using an anchor tag here as well
+          p
+            | Don't have Account? 
+            a(href="#") SignUp

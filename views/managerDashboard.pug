@@ -1,0 +1,218 @@
+doctype html
+head
+  meta(charset='UTF-8')
+  meta(name='viewport' content='width=device-width, initial-scale=1.0')
+  title Dashboard
+  link(href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous")
+  link(rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css')
+  link(rel='stylesheet', href='css/dash.css')
+.sidebar
+  nav
+    ul
+      li
+        a.dashboard.active(href='/dashboard')
+          i.fas.fa-chart-line
+          |  Overview
+      li
+        a.sales(href='/sales')
+          i.fas.fa-shopping-cart
+          |  Sales
+      li
+        a.users(href='/registeredUser')
+          i.fas.fa-users
+          |  Users
+      li
+        a.stock(href='/registeredfurniture')
+          i.fas.fa-box-open
+          |  Stock
+      li
+        a.reports(href='#')
+          i.fas.fa-file-alt
+          |  Reports
+      li
+        a.chat(href='#')
+          i.fas.fa-comments
+          |  Chat
+      li
+        a.settings(href='#')
+          i.fas.fa-cog
+          |  Settings
+      li
+        a.help(href='#')
+          i.fas.fa-question-circle
+          |  Help / Support
+      li
+        a.logout(href='/logout')
+          i.fas.fa-sign-out-alt
+          |  Logout
+.main-content
+  header.header
+    .left-header
+      i.fas.fa-home
+      h4 Home
+    .right-header
+      .profilenotif
+        i.far.fa-bell.user-name
+      div
+      span.user-name  #{user.userName}
+      .dropdown
+        img(src='https://i.pinimg.com/736x/a4/0b/ac/a40bac98036979b7d364b122ff168f08.jpg' alt='User Profile Image' width='50' height='50')
+        .dropdown-menu#profileMenu 
+          a.dropdown-item(href='/profile') Profile
+          a.dropdown-item(href='/logout') Logout 
+.welcome
+  h1.overview Overview
+  h1 Hello #{user.userName}!&#x1F44B; 
+  p.time#timeNow Time and Date
+  // configure this section to change time and date automatically
+//- .container  
+//-       .card
+//-         .card-header.bg-danger.text-white
+//-           h5.mb-0
+//-             i.fas.fa-exclamation-triangle.me-2
+//-             | Low Stock Alerts
+//-         .card-body
+//-           if lowWoodStock.length > 0 || lowFurnitureStock.length > 0
+//-             if lowWoodStock.length > 0
+//-               h6.text-danger Wood Stock (< 10 units):
+//-               ul.list-group.list-group-flush.mb-3
+//-                 each item in lowWoodStock
+//-                   li.list-group-item.d-flex.justify-content-between.align-items-center
+//-                     div
+//-                       strong= item.woodName
+//-                       br
+//-                       small.text-muted= item.woodType
+//-                     span.badge.bg-danger= item.quantity + ' units'
+
+//-             if lowFurnitureStock.length > 0
+//-               h6.text-danger Furniture Stock (< 10 units):
+//-               ul.list-group.list-group-flush
+//-                 each item in lowFurnitureStock
+//-                   li.list-group-item.d-flex.justify-content-between.align-items-center
+//-                     div
+//-                       strong= item.name
+//-                       br
+//-                       small.text-muted= item.type
+//-                     span.badge.bg-danger= item.quantity + ' units'
+//-           else
+//-             .text-center.text-success
+//-             i.fas.fa-check-circle.fa-3x.mb-2
+//-             h6 All Stock Levels Good!
+//-             p.text-muted No low stock alerts at this time.
+div 
+.cardconatinerone
+  .card
+    img(src='https://i.pinimg.com/1200x/1a/12/d3/1a12d3acb14e4520f0490ce46c620bb3.jpg' alt='User Profile Image' width='50' height='40')
+    h4 Total Expenses 
+    P #{new Intl.NumberFormat().format(totalExpenses)} UGX 
+  .card
+    img(src='https://i.pinimg.com/1200x/1a/12/d3/1a12d3acb14e4520f0490ce46c620bb3.jpg' alt='User Profile Image' width='50' height='40')
+    h4 Total Revenue
+    p #{new Intl.NumberFormat().format(totalRevenue)} UGX 
+  .card
+    img(src='https://i.pinimg.com/1200x/1a/12/d3/1a12d3acb14e4520f0490ce46c620bb3.jpg' alt='User Profile Image' width='50' height='40')
+    h4 Profits
+    p #{new Intl.NumberFormat().format(grossProfit)} UGX
+  //- .card
+  //-   img(src='https://i.pinimg.com/1200x/1a/12/d3/1a12d3acb14e4520f0490ce46c620bb3.jpg' alt='User Profile Image' width='50' height='40')
+  //-   h4 Hardwood Expenses 
+  //-   P #{new Intl.NumberFormat().format(totalHardWood.totalCost)} UGX 
+  //- .card
+  //-   img(src='https://i.pinimg.com/736x/a2/81/01/a28101edde9941a1310fbc40e2d04781.jpg' alt='User Profile Image' width='50' height='50')
+  //-   h4 Softwood Expenses
+  //-   P #{new Intl.NumberFormat().format(totalSoftWood.totalCost)} UGX
+  .card
+    img(src='https://i.pinimg.com/736x/13/23/8d/13238d41337850b0a6c0d963c6b123b6.jpg' alt='User Profile Image' width='50' height='50')
+    h4 Hardwood Stock
+    p #{new Intl.NumberFormat().format(totalHardWood.totalQuantity)} Pieces
+  .card
+    img(src='https://i.pinimg.com/736x/fd/d3/16/fdd316f50ee5aff8305f7f91e34ba4db.jpg' alt='User Profile Image' width='50' height='50')
+    h4 Sales
+    p Wood: #{new Intl.NumberFormat().format(woodRevenue)} UGX
+    p Furniture: #{new Intl.NumberFormat().format(furnitureRevenue)} UGX
+  .card
+    img(src='https://i.pinimg.com/736x/13/23/8d/13238d41337850b0a6c0d963c6b123b6.jpg' alt='User Profile Image' width='50' height='50')
+    h4 Stock Costs
+    p Wood: #{new Intl.NumberFormat().format(woodExpenses)} UGX
+    p Furniture: #{new Intl.NumberFormat().format(furnitureExpenses)} UGX
+  //- .card
+  //-   img(src='https://i.pinimg.com/736x/13/23/8d/13238d41337850b0a6c0d963c6b123b6.jpg' alt='User Profile Image' width='50' height='50')
+  //-   h4 Hardwood Stock
+  //-   p #{new Intl.NumberFormat().format(totalHardWood.totalQuantity)} Pieces
+  .card.quick-actions-card
+    table.quick-actions-table
+      thead
+        tr
+          th
+            i.fas.fa-bolt(style="margin-right:8px;")
+            | Quick Actions
+      tbody
+        tr
+          td: a(href='/register') + Add User
+        tr
+          td
+           a(href='/reports')
+            i.fas.fa-file-alt
+            |  View Report
+        tr
+          td: a(href='/registerFurniture') + Record Stock
+  .middlereport
+  .card.lowstocks
+    h4.headlowstocks
+      i.fas.fa-exclamation-triangle(style="margin-right:8px; color:#b22222")
+      | Low Stock Alerts (<10 Units)
+    if lowWoodStock.length > 0 || lowFurnitureStock.length > 0
+      if lowWoodStock.length > 0
+        h5.text-danger  Wood Stock:
+        ul
+          each item in lowWoodStock
+            li
+              strong= item.woodName
+              |  (#{item.woodType})
+              span(style="color:#b22222; font-weight:bold") #{item.quantity} units
+
+      if lowFurnitureStock.length > 0
+        h5.text-danger Furniture Stock:
+        ul
+          each item in lowFurnitureStock
+            li
+              strong= item.name
+              span(style="color:#b22222; font-weight:bold") #{item.quantity} units
+    else
+      .text-center(style="margin-top:10px")
+        i.fas.fa-check-circle(style="font-size:30px; color:#2e7d32")
+        h6(style="color:#2e7d32") All Stock Levels Good!
+        p.text-muted No low stock alerts at this time.
+  .Top5sales.card
+    h4 Top 5 Product sales
+    img(src='data:image/png;base64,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' alt='Sales Card' width='50' height='50')
+  //- .wQuickactions.card
+    //- h4 Quick Actions
+    //- a(href='/registerFurniture') Add Stock
+    //- a(href='/register') Add User
+    //- a(href='/registerFurniture')  View Reports
+
+script(src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous") 
+script.
+  function timeDate() {
+    const now = new Date();
+    const formatted = now.toString(); 
+    //- .split(" GMT")[0]-We use this to remove the the timezone
+    document.getElementById("timeNow").innerText = formatted; // .inner interprtes what this code what what a user
+  }
+  timeDate();      
+  setInterval(timeDate, 1000);
+
+  const menuBtn = document.getElementById("profileMenuBtn");
+  const menu = document.getElementById("profileMenu");
+
+  menuBtn.addEventListener("click", () => {
+    menu.style.display = (menu.style.display === "block") ? "none" : "block";
+  });
+
+  // Close dropdown when clicking outside
+  document.addEventListener("click", function(event) {
+    if (!menuBtn.contains(event.target) && !menu.contains(event.target)) {
+      menu.style.display = "none";
+    }
+  });  

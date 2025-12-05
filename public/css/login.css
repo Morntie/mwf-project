@@ -1,0 +1,256 @@
+/* --- Global Reset --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  background: #F5F1E9; /* Light background */
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth; 
+}
+
+/* --- Container (Key for perfect centering and edge spacing) --- */
+.container.signpage {
+  min-height: 100vh; 
+  width: 100%;
+  display: flex;
+  justify-content: center; /* Center horizontally */
+  align-items: center; /* Center vertically */
+  padding: 30px; 
+}
+
+/* --- Inner form card --- */
+.Signin {
+  background: #fff;
+  padding: 30px 35px; 
+  border-radius: 16px; 
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); 
+  width: 100%;
+  /* KEY CHANGE: Increased width again from 450px to 480px for more footer separation */
+  max-width: 480px; 
+  text-align: left;
+  flex-shrink: 0; 
+}
+
+/* --- Logo --- */
+.Signin img {
+  border-radius: 50%;
+  margin-bottom: 15px; 
+  display: block;
+  margin-left: auto; 
+  margin-right: auto;
+  border: 2px solid #D9CBBE; 
+}
+
+/* --- Headings --- */
+.Signin h4 {
+  margin-bottom: 10px; 
+  font-weight: 700; 
+  color: #5C4033; 
+  font-size: 1.6rem; 
+  line-height: 1.2;
+}
+
+.Signin p {
+  margin: 5px 0; 
+  color: #8B7355; 
+  font-size: 1rem; 
+  line-height: 1.5;
+}
+
+/* Separator text styles */
+.Signin p.separator {
+  text-align: center;
+  margin: 20px 0; 
+  position: relative;
+  color: #D9CBBE;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* The horizontal line effect for the separator */
+.Signin p.separator::before,
+.Signin p.separator::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 40%; 
+  height: 1px;
+  background-color: #D9CBBE;
+  transform: translateY(-50%);
+}
+
+.Signin p.separator::before {
+  left: 0;
+}
+
+.Signin p.separator::after {
+  right: 0;
+}
+
+/* --- Form Labels --- */
+.Signin label {
+  display: block;
+  margin-bottom: 3px;
+  font-weight: 600; 
+  color: #5C4033;
+  font-size: 0.95rem;
+}
+
+/* --- Inputs --- */
+.Signin input[type="text"],
+.Signin input[type="password"] {
+  width: 100%;
+  padding: 12px 15px; 
+  margin: 5px 0 5px 0; 
+  border: 1px solid #D9CBBE;
+  border-radius: 10px; 
+  font-size: 1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease; 
+  line-height: normal; 
+}
+
+.Signin input::placeholder {
+    color: #A9A9A9;
+}
+
+.Signin input[type="text"]:focus,
+.Signin input[type="password"]:focus {
+  border-color: #D97729; 
+  box-shadow: 0 0 0 3px rgba(217, 119, 41, 0.2); 
+  outline: none;
+}
+
+/* --- Buttons --- */
+.Signin button {
+  width: 100%;
+  padding: 12px; 
+  background-color: #5C4033; 
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 1.05rem; 
+  font-weight: 700; 
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.1s ease;
+  margin-top: 15px;
+}
+
+.Signin button:hover {
+  background-color: #D97729; 
+}
+
+.Signin button:active {
+    transform: scale(0.99); 
+}
+
+/* --- Links --- */
+.Signin p a,
+.singinfooter a {
+  color: #5C4033;
+  text-decoration: none;
+  font-weight: 600; 
+  transition: color 0.3s ease; 
+}
+
+.Signin p a:hover,
+.singinfooter a:hover {
+  text-decoration: underline;
+  color: #D97729; 
+}
+
+.Signin p a:focus,
+.singinfooter a:focus,
+.Signin button:focus {
+  outline: 2px solid #D97729;
+  outline-offset: 2px;
+}
+
+/* --- Forgot Password --- */
+.Signin .forgot-password-link {
+  color: #D97729; 
+  cursor: pointer;
+  font-size: 0.95rem; 
+  display: block;
+  text-align: right;
+  margin-top: 5px; 
+  margin-bottom: 10px; 
+  font-weight: 500; 
+  text-decoration: none; 
+  transition: color 0.3s ease;
+}
+
+.Signin .forgot-password-link:hover {
+  text-decoration: underline;
+  color: #5C4033; 
+}
+
+
+/* --- Footer section (Maximum Spacing) --- */
+.singinfooter {
+  display: flex;
+  /* Maximum separation */
+  justify-content: space-between; 
+  align-items: center;
+  margin-top: 20px; 
+  font-size: 0.9rem; 
+  color: #8B7355;
+  padding-top: 10px; 
+  border-top: 1px solid #F0F0F0; 
+}
+
+.singinfooter label {
+  /* This targets the 'Remember me' section */
+  display: flex; 
+  align-items: center;
+  cursor: pointer;
+  margin-bottom: 0;
+  color: #8B7355;
+  font-weight: 400; 
+}
+
+.singinfooter p {
+    /* Ensures the 'Don't have account' text is aligned and doesn't interfere with space-between */
+    margin: 0; 
+}
+
+/* --- Custom Checkbox Styling (FIXED) --- */
+.singinfooter input[type="checkbox"] {
+  -webkit-appearance: checkbox; 
+  appearance: checkbox;
+  width: 16px; 
+  height: 16px;
+  margin-right: 8px; 
+  cursor: pointer;
+  accent-color: #5C4033; /* Uses brand color for reliable checkmark */
+  vertical-align: middle;
+}
+
+/* Basic Responsiveness */
+@media (max-width: 500px) { /* Updated breakpoint to reflect new max-width */
+  .container.signpage {
+    padding: 20px;
+  }
+  .Signin {
+    padding: 20px 20px; 
+  }
+}
+
+/* Small breakpoint for footer wrapping on tiny screens */
+@media (max-width: 380px) {
+  .singinfooter {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .singinfooter p {
+    margin-top: 5px; 
+  }
+}

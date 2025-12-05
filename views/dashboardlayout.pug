@@ -1,0 +1,42 @@
+doctype html
+html
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1.0')
+    title Mayondo Furniture and Wood
+    // The first two dots (..) go up from 'views/html' → 'views' → project root → access 'public'
+    link(rel='stylesheet', href='../../public/css/dashboard.css')
+
+  body
+    .sidebar
+      nav.navbar
+        // Manager-specific navigation
+        if currentUser && currentUser.role === "Manager"
+          ul.nav-links
+            li
+              a.active(href='/') Home
+            li
+              a(href='/addUser') Add User
+            li
+              a(href='/registeredFurniture') View Furniture Stock
+            li
+              a(href='#') View Sales
+            li
+              a(href='/registeredWood') View Wood Stock
+
+        // Sales Agent-specific navigation
+        if currentUser && currentUser.role === "Sales Agent"
+          ul.nav-links
+            li
+              a.active(href='/') Home
+            li
+              a(href='/registerWood') Wood Stock
+            li
+              a(href='/registeredWood') View Wood Stock
+            li
+              a(href='/registeredFurniture') View Furniture Stock
+            li
+              a(href='/addOrder') Add Order
+
+    // 👇 This tells Pug where to insert the dashboard or other pages
+    block content

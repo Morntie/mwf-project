@@ -1,0 +1,248 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    background-color: #F5F5F5; /* Soft green background */
+    color: #000;
+}
+
+/* Header styling */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #D4C5AB;
+    padding: 15px 30px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+.left-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.left-header i {
+    font-size: 22px;
+}
+
+.left-header h4 {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.right-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.right-header select {
+    padding: 5px;
+    font-size: 14px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.right-header .user-name {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.right-header img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Sidebar styling */
+.sidebar {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    width: 220px;
+    height: calc(100% - 60px);
+    background-color: #7c4f00;
+    padding: 20px 10px;
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+}
+
+.sidebar nav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.sidebar nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    padding: 10px;
+    display: block;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.sidebar nav ul li a:hover {
+    background-color: #A16A43;
+}
+
+/* Main content adjustments */
+.main-content {
+    margin-left: 500px;
+    padding-top: 100px;
+    padding-left: 30px;
+    padding-right: 30px;
+}
+
+/* Welcome Section */
+.welcome h1 {
+    font-size: 28px;
+    color: #4A5D23;
+    margin-bottom: 10px;
+}
+
+.welcome .overview {
+    color: #7c4f00;
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.time {
+    color: #333;
+    font-size: 16px;
+}
+
+/* Cards container */
+.cardconatinerone {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.card {
+    flex: 1 1 calc(25% - 20px);
+    min-width: 180px;
+    background-color: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border-radius: 12px;
+    text-align: center;
+    padding: 15px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.card img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+.card h4 {
+    margin-bottom: 5px;
+    font-size: 16px;
+    color: #4A5D23;
+}
+
+.card p {
+    font-size: 22px;
+    font-weight: bold;
+    color: #4A5D23;
+}
+
+/* Middle report section */
+.middlereport {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.deliverycard,
+.Top5sales,
+.wQuickactions,
+.w3card {
+    background-color: #B8C4A9;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    flex: 1 1 200px;
+    min-width: 200px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.deliverycard:hover,
+.Top5sales:hover,
+.wQuickactions:hover,
+.w3card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.wQuickactions {
+    flex: 1 1 250px;
+    text-align: left;
+    height: auto;
+}
+
+.wQuickactions h4 {
+    margin-bottom: 15px;
+}
+
+.wQuickactions p {
+    margin: 8px 0;
+    font-weight: 500;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 1200px) {
+    .cardconatinerone {
+        justify-content: center;
+    }
+    .card {
+        flex: 1 1 calc(45% - 20px);
+    }
+    .middlereport {
+        flex-direction: column;
+        align-items: center;
+    }
+    .main-content {
+        margin-left: 220px;
+        padding: 20px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .sidebar {
+        width: 180px;
+    }
+    .main-content {
+        margin-left: 180px;
+    }
+    .card {
+        flex: 1 1 100%;
+    }
+}

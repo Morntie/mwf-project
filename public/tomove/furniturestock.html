@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
+  <title>Mayondo Wood & Furniture</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="furniturepage">
+  <nav class="nav">
+    <div class="logo">
+      <img src="https://i.pinimg.com/1200x/fe/fe/5a/fefe5a025aed45d86eec4a14684db53f.jpg" alt="MWF Logo" width="50"
+        height="50">
+      <div class="tangline">
+        <h3>MWF </h3>
+        <!-- <p>Quality wood and furniture products.</p> -->
+      </div>
+    </div>
+
+    <div class="pages">
+      <a href="home.html">Home</a>
+      <a href="furniturestock.html">Stock</a>
+      <!-- <a href="sales.html">Sales</a> -->
+      <a href="orders.html">Orders</a>
+      <a href="manageUsers.html">Users</a>
+      <a href="reports.html">Reports</a>
+      <!-- <a href="chat.html">Chat</a> -->
+      <!-- <a href="support.html">Support</a> -->
+    </div>
+    <div class="profile">
+      <img src="https://i.pinimg.com/1200x/f5/9f/2a/f59f2ad62a12ab615f0d649c36fbc827.jpg" alt="Notification Icon"
+        width="50" height="50">
+      <p clas>LogOut</p>
+      <img src="https://i.pinimg.com/736x/a4/0b/ac/a40bac98036979b7d364b122ff168f08.jpg" alt="User Profile Image"
+        width="50" height="50">
+    </div>
+  </nav>
+
+  <Container class="furniturelist">
+    <div>
+      <h2>Products</h2>
+      <div class="productstabs">
+       <a href="furniturestock.html" class="fur">Furniture</a>
+       <a href="woodstock.html" class="woo">Wood</a>
+      </div>
+
+      <div class="filters">
+        <p>Furniture Products in stock</p>
+        <form id="stockForm">
+          <input type="text" placeholder="Search product..."> <!--Should be able to search by product name or type -->
+          <p>Filter by Category:</p>
+          <select required>
+            <option value=""></option>
+            <option value="bedroom">Bedroom</option>
+            <option value="livingroom">Livingroom</option>
+            <option value="kitchen">Kitchen</option>
+            <option value="office">Office</option>
+            <option value="outdoor">Outdoor</option>
+            <option value="sofasets">Sofasets</option>
+            <option value="decor">Decor</option>
+          </select>
+          <p>Currency:</p>
+          <select required>
+            <option value=""></option>
+            <option value="dollars">USD</option>
+            <option value="ugshs">UGX</option>
+          </select>
+          <button type="submit"> <b>+</b> Add Product</button>
+        </form>
+      </div>
+
+  </Container>
+  <div>
+    <table>
+      <tr>
+        <th>Item</th>
+        <th>Quantity</th>
+        <th>Price</th>
+        <th>Category</th>
+        <th>Item</th>
+        <th>Color</th>
+        <th>Recorded by</th>
+
+      </tr>
+      <tr>
+        <td>King Size Bed</td>
+        <td>High</td>
+        <td>800</td>
+        <td>Bedroom</td>
+        <td>Bed</td>
+        <td>Brown</td>
+        <td>John Doe</td>
+      </tr>
+      </tr>
+      <tr>
+        <td>Modern Sofa Set</td>
+        <td>Medium</td>
+        <td>1200</td>
+        <td>Lounge</td>
+        <td>Sofa Set</td>
+        <td>Gray</td>
+        <td>Jane Smith</td>
+      </tr>
+      </tr>
+      <tr>
+        <td>Wooden Dining Table</td>
+        <td>High</td>
+        <td>400</td>
+        <td>Kitchen</td>
+        <td>Dining Table</td>
+        <td>Dark Oak</td>
+        <td>Sarah Lee</td>
+      </tr>
+      <tr>
+        <td>Decorative Wall Mirror</td>
+        <td>Medium</td>
+        <td>150</td>
+        <td>Living Room</td>
+        <td>Decor</td>
+        <td>Gold</td>
+        <td>Michael Brown</td>
+      </tr>
+
+    </table>
+  </div>
+  <script src="js/stock.js"></script>
+</body>
+
+</html>

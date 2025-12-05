@@ -1,0 +1,55 @@
+doctype html
+head
+  meta(charset='UTF-8')
+  meta(name='viewport' content='width=device-width, initial-scale=1.0')
+  title MWF - Add Wood
+  link(rel='stylesheet' href='css/sales.css')
+body#recordPage
+  .containerMain
+    h1#formheader Add New Wood Stock
+    .formContainer
+      form#uformGroup(action='/registerWood', method='post')
+        .form-group
+          label(for='woodName') Wood Name
+          input#woodName(type='text' name='woodName')
+        .form-group
+          label(for='woodtype') Type
+          select#woodtype(type='text' name='woodType')
+            option(value="") Select type
+            option(value="hardwood") Hardwood
+            option(value="softwood") Softwood
+            option(value="timber") Timber
+            option(value="poles") Poles
+        .form-group
+          label(for='woodCost') Wood Cost (Per Unit)
+          input#woodPCost(type='number' name='woodCost')
+        .form-group
+        .form-group
+          label(for='quantity') Quantity (Units)
+          input#qauntity(type='number' name='quantity')
+        .form-group
+          label(for='woodPrice') Wood Price (Per Unit)
+          input#woodPrice(type='number' name='woodPrice')
+        .form-group
+          label(for='supplierName') Supplier Name
+          input#supplierName(type='text' name='supplierName')  
+        .form-group
+          label(for='date') Date 
+          input#date(type='date' name='date')  
+        .form-group
+          label(for='quality') Quality 
+          select#quality(type='text' name='quality')
+            option(value="") Select quality
+            option(value="high") High
+            option(value="medium") Medium
+            option(value="lows") Low
+        //- .form-group
+        //-   label(for='color') Color
+        //-   input#supplierName(type='text' name='color')  
+        .form-group
+          label(for='dimensions') Dimensions
+          input#dimensions(type='text' name='dimensions' placeholder='e.g., 2m x 1.5m x 5cm')     
+        #formActions
+          button.btn.btn-primary#Add(type='submit') Add Stock
+          a(href="/registeredWood")
+            button.btn.btn-secondary(type='button') Cancel

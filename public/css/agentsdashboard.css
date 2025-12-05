@@ -1,0 +1,334 @@
+/* --- CSS Reset & Base Styles --- */
+/* A standard reset for consistency */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Using a more common and robust sans-serif font stack */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body, html {
+    width: 100%;
+    min-height: 100vh; /* Use min-height to ensure the background covers the whole screen */
+    background-color: #F5F5F5; 
+    color: #000;
+    line-height: 1.6; /* Improve text readability */
+}
+
+/* Base styles for images */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* --- Layout & Structure --- */
+/* The main content area now uses a utility class for consistent padding and margin */
+.main-content {
+    /* Set margin-left to be the same as the sidebar width to prevent overlap */
+    margin-left: 220px; 
+    padding: 100px 30px 30px 30px; /* Top padding matches header height + margin */
+    /* Transitions for smooth sidebar collapse if you add that functionality later */
+    transition: margin-left 0.3s ease; 
+}
+
+/* --- Header Styles --- */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #D4C5AB; /* Your specified color */
+    padding: 15px 30px;
+    position: fixed;
+    top: 0;
+    /* Ensure header spans full width including sidebar gap */
+    left: 220px; 
+    right: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    transition: left 0.3s ease;
+}
+
+.left-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.left-header i {
+    font-size: 22px;
+    color: #7c4f00; /* Use your brand color for icons */
+}
+
+.left-header h4 {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0; /* Remove default margin */
+}
+
+.right-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.right-header select {
+    padding: 5px 10px;
+    font-size: 14px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    background-color: white;
+    cursor: pointer;
+}
+
+.right-header .user-name {
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer; /* Indicates interactivity */
+}
+
+.right-header img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* The bell icon wrapper */
+.profilenotif i {
+    font-size: 20px;
+    color: #7c4f00;
+    cursor: pointer;
+}
+
+
+/* --- Sidebar Styles --- */
+.sidebar {
+    position: fixed;
+    top: 0; /* Align to top of viewport */
+    left: 0;
+    width: 220px;
+    height: 100vh; /* Full viewport height */
+    background-color: #7c4f00; /* Your specified color */
+    padding-top: 80px; /* Space for the fixed header */
+    padding-left: 0;
+    padding-right: 0;
+    color: #fff;
+    overflow-y: auto; /* Enable scrolling if menu items exceed screen height */
+    z-index: 1001; /* Ensure sidebar is above the header overlap area */
+}
+
+.sidebar nav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px; /* Tighter gap */
+}
+
+.sidebar nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    padding: 12px 20px; /* More padding for a bigger clickable area */
+    display: block;
+    border-radius: 0; /* Remove radius for a cleaner vertical stack */
+    transition: background-color 0.3s ease, padding-left 0.3s ease;
+    /* Added icon styling */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Adding icons via pseudo-elements is a clean way to integrate font-awesome */
+.sidebar nav ul li a::before {
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    margin-right: 10px;
+    /* Example icons for links. You need to assign the correct unicode for each link */
+}
+
+.sidebar nav ul li a.dashboard::before { content: "\f0e4"; }
+.sidebar nav ul li a.sales::before { content: "\f67b"; }
+/* ... define others */
+
+
+.sidebar nav ul li a:hover,
+.sidebar nav ul li a.active { /* Add an 'active' class via JS/Pug logic for current page */
+    background-color: #A16A43; /* Your specified hover color */
+    padding-left: 25px; /* Slight visual nudge on hover/active */
+}
+
+
+/* --- Welcome Section --- */
+.welcome h1 {
+    font-size: 28px;
+    color: #4A5D23; /* Your specified color */
+    margin-bottom: 10px;
+    margin-top: 0;
+    /* Removed fixed margin-left from here and time, relies on main-content padding now */
+}
+
+.welcome .overview {
+    color: #7c4f00; /* Your specified color */
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.time {
+    color: #333;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+/* --- Cards Container --- */
+.cardcontainerone { /* Corrected the class name from 'cardconatinerone' in CSS */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); /* Modern, responsive grid layout */
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.card {
+    background-color: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border-radius: 12px;
+    text-align: center;
+    padding: 20px; /* Increased padding */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.card img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    margin-bottom: 15px; /* More space */
+    border-radius: 5px; /* Optional: subtle rounding for icon images */
+}
+
+.card h4 {
+    margin-bottom: 5px;
+    font-size: 18px; /* Slightly smaller h4 */
+    color: #7c4f00; /* Your specified color */
+}
+
+.card p {
+    font-size: 24px; /* Larger number */
+    font-weight: bold;
+    color: #4A5D23; /* Your specified color */
+    margin: 0;
+}
+
+/* --- Middle Report Section --- */
+.middlereport {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr 1fr; /* Example distribution for different card types */
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.deliverycard,
+.Top5sales,
+.wQuickactions,
+.w3card {
+    background-color: #B8C4A9; /* Your specified color */
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    /* Ensure content fills height */
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.deliverycard:hover,
+.Top5sales:hover,
+.wQuickactions:hover,
+.w3card:hover { /* Added correct hover selectors for all elements */
+    transform: translateY(-5px);
+    /* Changed box-shadow on hover to a standard shadow instead of just a color name */
+    box-shadow: 0 8px 20px rgba(124, 79, 0, 0.5); 
+}
+
+/* Styling specifically for quick actions */
+.wQuickactions {
+    text-align: left;
+    gap: 10px; /* Tighter gap between links */
+}
+
+.wQuickactions h4 {
+    margin-bottom: 15px;
+    font-size: 20px;
+    color: #333;
+}
+
+.wQuickactions a {
+    text-decoration: none;
+    color: #7c4f00; /* Your specified color */
+    font-weight: bold;
+    background-color: #F5F5F5;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+}
+
+.wQuickactions a:hover {
+    background-color: #fff;
+    text-decoration: underline;
+}
+
+/* --- Responsiveness --- */
+
+/* Tablet breakpoint */
+@media screen and (max-width: 1200px) {
+    .middlereport {
+        /* Reorganize middle report into two columns on tablets */
+        grid-template-columns: 1fr 1fr;
+    }
+    /* Move quick actions to a new row, spanning full width */
+    .wQuickactions {
+        grid-column: span 2;
+    }
+}
+
+/* Mobile breakpoint */
+@media screen and (max-width: 768px) {
+    /* Hide sidebar completely on mobile and use a potential hamburger menu (requires JS) */
+    .sidebar {
+        left: -220px; 
+    }
+    
+    .main-content, .header {
+        margin-left: 0;
+        left: 0;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .header {
+        padding: 10px 15px;
+    }
+    
+    .main-content {
+        padding-top: 80px; /* Adjust padding after header hides sidebar gap */
+    }
+
+    .middlereport {
+        /* Stack all middle report items vertically on mobile */
+        grid-template-columns: 1fr;
+    }
+
+    .right-header .user-name, .right-header select {
+        display: none; /* Hide non-essential items in header on mobile */
+    }
+}

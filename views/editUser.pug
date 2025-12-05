@@ -1,0 +1,28 @@
+doctype html
+html
+  head
+    title Edit User
+    link(rel='stylesheet', href='/css/style.css')
+  body
+    h1 Edit User
+    form(action=`/editUser/${user._id}`, method="post")
+      label Full Name
+      input(type="text", name="fullName", value=user.fullName)
+
+      label Phone
+      input(type="text", name="phone", value=user.phone)
+
+      label Username
+      input(type="text", name="userName", value=user.userName)
+
+      label Email
+      input(type="email", name="email", value=user.email)
+
+      label Role
+      select(name="role")
+        option(value="SalesAgent" selected=user.role=="SalesAgent") Sales Agent
+        option(value="Manager" selected=user.role=="Manager") Manager
+        option(value="Admin" selected=user.role=="Admin") Admin
+
+      button(type="submit") Save Changes
+      a(href="/registeredUser") Cancel

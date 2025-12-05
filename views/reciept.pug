@@ -1,0 +1,7 @@
+h1 Sale Receipt
+p Product: #{sale.productName}
+p Quantity: #{sale.quantity}
+p Total: UGX #{sale.totalPrice}
+p Sold by: #{sale.salesAgent.fullName}
+p Date: #{sale.dateSold.toDateString()}
+button(onclick="window.print()") Print

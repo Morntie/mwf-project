@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management</title>
+    <link rel="stylesheet" href="/Final/css/code.css">
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="logo">Mayondo Furniture & Wood</div>
+        <nav>
+            <ul>
+                <li><a href="dashboard.html" class="dashboard">Home</a></li>
+                <li><a href="#" class="sales">Sales</a></li>
+                <li><a href="#" class="users">Users</a></li>
+                <li><a href="#" class="reports">Reports</a></li>
+                <li><a href="stocks.html" class="stock">Stock</a></li>
+                <li><a href="#" class="chat">Chat</a></li>
+                <li><a href="#" class="settings">Settings</a></li>
+                <li><a href="" class="stock">Help/Support</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <header>
+            <h1>Orders</h1>
+            <div class="profile-currency">
+                <select class="currency-selector">
+                    <option value="USD">USD</option>
+                    <option value="UGX">UGX</option>
+                </select>
+                <h5>Logout</h5>
+                <div class="profile">
+                    <img src="https://i.pinimg.com/1200x/f5/9f/2a/f59f2ad62a12ab615f0d649c36fbc827.jpg"
+                    alt="Notification Icon" width="50" height="50">
+                    <img src="https://i.pinimg.com/736x/a4/0b/ac/a40bac98036979b7d364b122ff168f08.jpg"
+                    alt="User Profile Image" width="50" height="50">
+                    
+                </div>
+            </div>
+        </header>
+
+        <section class="Filter">
+
+                <div class="search-filter">
+                <input type="text" class="search-bar" placeholder="Search Order..." id="search-bar">
+                <button class="add-product-btn">Add Order</button>
+                <button class="filter-btn" onclick="toggleFilter()">Filter</button>
+
+                <div class="filter-modal" id="filter-modal">
+                    <select class="filter-options">
+                        <option value="bedding">Bedding</option>
+                        <option value="dining">Dining</option>
+                        <option value="living">Living Room</option>
+                    </select>
+                    <button class="apply-filter">Apply Filter</button>
+                </div>
+            </div>
+        </section>
+
+
+        <table class="products-table">
+            <thead>
+                <tr>
+                <tr>
+                    <th>Item</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Category</th>
+                    <th>Item</th>
+                    <th>Color</th>
+                    <th>Recorded by</th>
+
+                </tr>
+                <tr>
+                    <td>King Size Bed</td>
+                    <td>High</td>
+                    <td>800</td>
+                    <td>Bedroom</td>
+                    <td>Bed</td>
+                    <td>Brown</td>
+                    <td>John Doe</td>
+                </tr>
+                </tr>
+                <tr>
+                    <td>Modern Sofa Set</td>
+                    <td>Medium</td>
+                    <td>1200</td>
+                    <td>Lounge</td>
+                    <td>Sofa Set</td>
+                    <td>Gray</td>
+                    <td>Jane Smith</td>
+                </tr>
+                </tr>
+                <tr>
+                    <td>Wooden Dining Table</td>
+                    <td>High</td>
+                    <td>400</td>
+                    <td>Kitchen</td>
+                    <td>Dining Table</td>
+                    <td>Dark Oak</td>
+                    <td>Sarah Lee</td>
+                </tr>
+                <tr>
+                    <td>Decorative Wall Mirror</td>
+                    <td>Medium</td>
+                    <td>150</td>
+                    <td>Living Room</td>
+                    <td>Decor</td>
+                    <td>Gold</td>
+                    <td>Michael Brown</td>
+                </tr>
+
+        </table>
+    </div>
+
+    <script>
+        // Simulated functions to switch between tabs and filter items
+        function showFurniture() {
+            document.getElementById('search-bar').placeholder = "Search Furniture...";
+            // Here, add logic to display furniture items
+        }
+
+        function showWood() {
+            document.getElementById('search-bar').placeholder = "Search Wood...";
+            // Here, add logic to display wood items
+        }
+
+        function toggleFilter() {
+            document.getElementById('filter-modal').classList.toggle('active');
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,70 @@
+doctype html
+html
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport' content='width=device-width, initial-scale=1.0')
+    title Add Order
+    link(rel='stylesheet' href='css/sales.css')
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  body#recordPage
+    //- if success_msg
+    //-   .alert.alert-success= success_msg
+    //- if error_msg
+    //-   .alert.alert-danger= error_msg
+    .containerMain
+      h1#formheader Record Furniture Sale
+      .formContainer
+        if furnitureItems.length
+          form#orderForm(action='/recordFurnitureSale', method='post')
+            .formgroup
+              label(for='customerName') Customer Name
+              input#customerName(type='text', name='customerName', placeholder='Enter customer name',)
+            .form-group
+              label(for='productName') Product Name
+              select#itemName(type='text', name='productName', placeholder='Enter product name',)
+                option(value="") Select a product
+                - var  groupedfurniture = {}
+                each furniture in furnitureItems
+                  - if (!groupedfurniture[furniture.name]) groupedfurniture[furniture.name] = 0 
+                  - groupedfurniture[furniture.name] += furniture.quantity
+                each qty, name in groupedfurniture
+                  if qty > 0
+                    option(value= name)= name + "(Available: " + qty + "units)"
+            //- .form-group
+            //-   label(for="category") Category
+            //-   select(name="category" id="category" required)
+            //-     option(value="") Select Furniture Category 
+            //-     option(value="beds") Beds
+            //-     option(value="sofas") Sofas
+            //-     option(value="diningTables") Dining Tables
+            //-     option(value="cupboards") Cupboards
+            //-     option(value="drawers") Drawers
+            //-     option(value="homeFurniture") Home Furniture
+            //-     option(value="officeFurniture") Office Furniture
+            .form-group
+              label(for='paymentType') Payment Type
+              select#category(name='paymentType')
+                option(value='') 
+                option(value='Cheque') Cheque
+                option(value='Cash') Cash
+                option(value='bank overfraft') Bank overfraft
+            .form-group
+              label(for='quantity') Quantity
+              input#itemType(type='number', name='quantity', min='1' placeholder='Enter quantity')   
+
+            .form-group
+              label(for='datesold') Date Sold
+              input#price(type='date', name='datesold', placeholder='Enter date', required='')
+
+            .form-group
+              label(for='saleprice') Price
+              input#price(type='number', name='salePrice', min='0', placeholder='Enter price', required='')
+            
+            .form-group.transportrequired
+              label(for="transportProvided") Is transport required?
+              input#checkmarckBtn(type="checkbox" name="transportProvided")
+
+            #formActions
+              button.btn.btn-primary#Add(type='submit') Add Sale
+              a(href="/furnitureSold")
+                button.btn.btn-secondary(type='button') Cancel

@@ -1,0 +1,12 @@
+doctype html
+html
+  head
+    title User Profile
+  body
+    h1 Profile Details
+    p Full Name: #{user.fullName}
+    p Email: #{user.email}
+    p Username: #{user.userName}
+    p Phone: #{user.phone}
+
+    a(href='/edit-profile') Edit Profile

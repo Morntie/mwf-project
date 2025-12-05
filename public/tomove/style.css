@@ -1,0 +1,260 @@
+body {
+  font-family: sans-serif;
+  background-color: #fffbf5;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-evenly;
+  background-color: #7c4f00;
+  color: #fffbf5;
+  padding: 10px;
+  margin-top: 0px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  font-family: sans-serif;
+  gap: 10px;
+}
+
+.logo img,
+.profile img {
+  border-radius: 50%;
+}
+
+.pages {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  gap: 20px;
+  padding: 10px 20px;
+  border-radius: 8px;
+}
+
+.pages a {
+  color: #fffbf5;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 5px;
+  padding: 5px;
+}
+
+.pages a:hover {
+  background-color: #a56c1c;
+  color: #fff8e1;
+}
+
+
+.profile {
+  display: flex;
+  gap: 10px;
+  font-size: 20px;
+
+}
+.signpage{
+  display: flex;
+    justify-content: center;
+  align-items: center;
+  margin-top: 50px;
+   
+}
+
+.Signin{
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  margin: 10px;
+  background-color: #fffbf5;
+ opacity: 0.7; 
+  height: 500px;
+width: 500px;
+border-radius: 10px;
+}
+
+.bgimage{
+background-image: url("https://i.pinimg.com/736x/c0/cb/97/c0cb976824c8b9d10dbaf7dd746f47e0.jpg");
+}
+
+.singinfooter{
+  display: flex;
+  justify-content: space-evenly;
+}
+
+
+
+.furniturepage{
+  margin: 50px;
+}
+.productstabs{
+  display: flex;
+  justify-content:space-evenly
+}
+
+.filters form {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    width: 100%;
+  }
+
+  .filters form p {
+   margin: 0;
+  font-weight: 500;
+  font-size: 14px;
+  }
+
+  .filters input,
+  .filters select,
+  .filters button {
+    margin: 0;
+    font-size: 14px;
+  }
+
+ .btn {
+  background-color: #a56c1c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #45a049; ;
+}
+
+.fur {
+  color:#a56c1c;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+}
+.woo {
+  color:black;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+
+  table {
+      width: 100%;
+      box-shadow: 0 1px 2px gray; 
+      border: collapse;
+    }
+    th, td {
+      border: 1px solid #dcdcdc; /* Light gray border for a cleaner look */
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background-color: #d4c5ab; /* Light background for headers */
+      font-weight: bold; /* Bold header text */
+    }
+   
+    /* tr:hover {
+      background-color: #f1f1f1; /* Light background on hover */
+
+      /* SignUp Page */
+      /* General styling for the page */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f9;
+  margin: 0;
+  padding: 0;
+}
+
+/* Header section styling */
+header {
+  text-align: center;
+  background-color: #7c4f00;
+  padding: 20px;
+  color: #fffbf5;
+}
+
+.header-img {
+  width: 100px;
+  height: auto;
+  border-radius: 50%;
+  margin-top: 10px;
+}
+
+/* Main section styling */
+main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+form {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  width: 300px;
+}
+
+form label {
+  font-weight: bold;
+  margin-bottom: 5px;
+  display: block;
+}
+
+form input, form select, form button {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+form input[type="text"], form input[type="email"], form input[type="password"], form select {
+  margin-bottom: 15px;
+}
+
+form button {
+  background-color: #7c4f00;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+form button:hover {
+  background-color: #5a3500;
+}
+
+/* User list section styling */
+#userList.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  margin-top: 40px;
+}
+
+.card-container .card {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 200px;
+  text-align: center;
+}
+
+.card-container .card h3 {
+  margin: 0 0 10px;
+}
+
+.card-container .card p {
+  color: #7c4f00;
+}
+
